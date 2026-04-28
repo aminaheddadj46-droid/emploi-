@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>EDT – Université de Saïda</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="pg-home" class="page active">
+  <div class="home-card">
+    <img class="home-logo" src="logo.jpg" alt="Logo">
+    <span class="home-badge">UNIVERSITÉ DE SAÏDA</span>
+    <div class="home-univ">Dr. Moulay Tahar</div>
+    <div class="home-fac">Faculté des Mathématiques – Informatique – Télécommunication</div>
+    <div class="home-dept">Département Informatique</div>
+    <div class="home-line"></div>
+    <div class="home-app">📅 Générateur d'Emploi du Temps</div>
+    <button class="btn-home" onclick="goTo('pg-sem')">Commencer →</button>
+    
+  </div>
+</div>
+
+<div id="pg-sem" class="page">
+  <div class="step-hdr">
+    <button class="btn-back" onclick="goTo('pg-home')">←</button>
+    <img class="hdr-logo" src="logo.jpg" alt="">
+    <div><div class="hdr-title">Étape 1 – Semestre</div>
+      <div class="hdr-sub">Choisissez le semestre à planifier</div></div>
+  </div>
+  <div class="prog"><div class="ps on"></div><div class="ps"></div><div class="ps"></div></div>
+  <div class="step-body">
+    <div class="sec-lbl">📆 Quel semestre ?</div>
+    <div class="cg2" style="max-width:300px">
+      <div class="scard" id="sc-s1" onclick="pickSem(1)">
+        <div class="sc-ico">1️⃣</div><div class="sc-lbl">Semestre 1</div><div class="sc-sub">Impaire</div>
+      </div>
+      <div class="scard" id="sc-s2" onclick="pickSem(2)">
+        <div class="sc-ico">2️⃣</div><div class="sc-lbl">Semestre 2</div><div class="sc-sub">Paire</div>
+      </div>
+    </div>
+    <div id="sem-next" style="display:none">
+      <button class="btn-p" onclick="goTo('pg-rooms')" style="max-width:240px;margin-top:16px">Suivant →</button>
+    </div>
+  </div>
+</div>
+
+<div id="pg-rooms" class="page">
+  <div class="step-hdr">
+    <button class="btn-back" onclick="goTo('pg-sem')">←</button>
+    <img class="hdr-logo" src="logo.jpg" alt="">
+    <div><div class="hdr-title">Étape 2 – Salles &amp; Groupes</div>
+      <div class="hdr-sub">Nombre de salles et groupes par niveau</div></div>
+  </div>
+  <div class="prog"><div class="ps on"></div><div class="ps on"></div><div class="ps"></div></div>
+  <div class="step-body">
+    <div class="cbox">
+      <div class="ctit">🏛️ Salles Cours (Amphithéâtres)</div>
+      <div class="r2">
+        <div class="fld"><label class="lbl">Nombre</label>
+          <input class="inp" type="number" id="nb-c" min="1" max="20" value="3" style="max-width:80px" oninput="autoNames('c')"></div>
+        <div class="fld"><label class="lbl">Noms</label>
+          <input class="inp" id="nm-c" value="B1, B2, B4"></div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="ctit">📗 Salles TD</div>
+      <div class="r2">
+        <div class="fld"><label class="lbl">Nombre</label>
+          <input class="inp" type="number" id="nb-td" min="1" max="30" value="8" style="max-width:80px" oninput="autoNames('td')"></div>
+        <div class="fld"><label class="lbl">Noms</label>
+          <input class="inp" id="nm-td" value="S1, S2, S3, S4, S5, S6, S7, S8"></div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="ctit">📙 Salles TP (Labos)</div>
+      <div class="r2">
+        <div class="fld"><label class="lbl">Nombre</label>
+          <input class="inp" type="number" id="nb-tp" min="1" max="30" value="6" style="max-width:80px" oninput="autoNames('tp')"></div>
+        <div class="fld"><label class="lbl">Noms</label>
+          <input class="inp" id="nm-tp" value="Stp1, Stp2, Stp3, Stp4, Stp5, Stp6"></div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="ctit">👥 Nombre de groupes par niveau</div>
+      <table class="gtbl">
+        <thead><tr><th>Niveau</th><th>Groupes</th></tr></thead>
+        <tbody id="grp-tbody"></tbody>
+      </table>
+    </div>
+    <button class="btn-p" onclick="goToForm()">Suivant →</button>
+  </div>
+</div>
+
+<div id="pg-form" class="page">
+  <div class="step-hdr">
+    <button class="btn-back" onclick="goTo('pg-rooms')">←</button>
+    <img class="hdr-logo" src="logo.jpg" alt="">
+    <div><div class="hdr-title" id="form-title">Étape 3 – Saisie</div>
+      <div class="hdr-sub">Professeur + Jour · Salles attribuées automatiquement</div></div>
+  </div>
+  <div class="prog"><div class="ps on"></div><div class="ps on"></div><div class="ps on"></div></div>
+  <div class="step-body">
+    <div id="all-levels"></div>
+    <button class="btn-p" onclick="generate()">📅 Générer tous les Emplois du Temps</button>
+  </div>
+</div>
+
+<div id="pg-result" class="page">
+  <div class="rtbar no-print">
+    <div><h2>Emplois du Temps – <span id="res-sem"></span></h2><p id="res-meta"></p></div>
+    <button class="btn-pa" onclick="window.print()">🖨️ Imprimer tout</button>
+  </div>
+  <div style="padding:6px 10px 4px" class="no-print">
+    <button class="btn-o" onclick="goTo('pg-form')">← Modifier</button>
+  </div>
+  <div id="all-edts"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
